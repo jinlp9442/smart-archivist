@@ -1,0 +1,20 @@
+{
+  "base_path": "./AI资料库",
+  "auto_exec": true,
+  "format_selection_required": true,
+  "default_formats": [],
+  "allowed_formats": ["markdown", "html", "docx"],
+  "backup_original": true,
+  "status_default": "待验证",
+  "naming": {
+    "prefix_date": true,
+    "max_title_length": 42,
+    "conflict_mode": "add_sequence"
+  },
+  "output": {
+    "generate_markdown": false,
+    "generate_html": false,
+    "generate_docx": false,
+    "generate_json": true
+  }
+}

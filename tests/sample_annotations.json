@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "doc_sample",
+  "exported_at": "2026-07-09T00:00:00",
+  "annotations": [
+    {
+      "annotation_id": "ann_001",
+      "doc_id": "doc_sample",
+      "doc_version": "v1",
+      "anchor_type": "text",
+      "block_id": "block_001",
+      "start_offset": 0,
+      "end_offset": 16,
+      "selected_text": "ChatGPT 写论文摘要",
+      "prefix": "",
+      "suffix": "的提示词",
+      "annotation_type": "insight",
+      "highlight_type": "inspiration",
+      "comment": "可关联到论文写作助手的标准输出结构。",
+      "include_in_ai_context": true,
+      "created_at": "2026-07-09T00:00:00",
+      "updated_at": "2026-07-09T00:00:00"
+    },
+    {
+      "annotation_id": "ann_002",
+      "doc_id": "doc_sample",
+      "doc_version": "v1",
+      "anchor_type": "block",
+      "block_id": "block_003",
+      "selected_text": "研究背景—研究方法—研究发现—研究意义",
+      "annotation_type": "action",
+      "highlight_type": "method",
+      "comment": "可以做成摘要生成 Prompt 的必选校验项。",
+      "include_in_ai_context": true,
+      "created_at": "2026-07-09T00:02:00",
+      "updated_at": "2026-07-09T00:02:00"
+    }
+  ]
+}

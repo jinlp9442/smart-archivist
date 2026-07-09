@@ -1,0 +1,16 @@
+{
+  "ChatGPT": ["ChatGPT", "GPT", "GPT-4", "GPT-4o", "OpenAI"],
+  "Claude": ["Claude", "Claude Code", "Anthropic", "Sonnet", "Opus"],
+  "Gemini": ["Gemini", "Google AI", "Bard"],
+  "Kimi": ["Kimi", "月之暗面", "Moonshot"],
+  "Midjourney": ["Midjourney", "MJ", "mj", "咒语"],
+  "Stable Diffusion": ["Stable Diffusion", "SD", "ComfyUI", "WebUI"],
+  "Cursor": ["Cursor", "Composer", "AI IDE"],
+  "Figma": ["Figma", "FigJam"],
+  "Notion AI": ["Notion AI", "NotionAI"],
+  "Perplexity": ["Perplexity", "PPLX"],
+  "通义千问": ["通义千问", "Qwen", "千问"],
+  "文心一言": ["文心一言", "ERNIE", "百度文心"],
+  "豆包": ["豆包", "Doubao"],
+  "讯飞星火": ["讯飞星火", "Spark"]
+}
