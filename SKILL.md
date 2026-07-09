@@ -1,11 +1,11 @@
 ---
-name: smart-archivist
-description: AI 干货资料整理官：把截图、网页摘录、Prompt、工具教程、资源清单整理成可检索、可复用、可归档的知识库文档
-version: "1.9.0"
-updated: "2026-05-10"
+name: doc-organizer
+description: AI 资料整理与个人知识加工 skill：把资料清洗结构化为知识文档，并通过阅读高亮、个人批注和 AI 二次加工形成 Human-in-the-loop 知识沉淀
+version: "2.0.0"
+updated: "2026-07-09"
 ---
 
-# AI 干货资料整理官
+# smart-archivist：AI 资料整理与个人知识加工
 
 ## 1. 使用定位
 
@@ -88,6 +88,59 @@ updated: "2026-05-10"
 ```
 
 只有在分类置信度低于 0.5、内容过短、资料来源明显不完整时，才建议用户确认分类或内容；但只要用户没有说明保存格式，必须先询问输出格式。
+
+### 4.1 v2.0.0 Human-in-the-loop 阅读加工链路
+
+HTML 输出不再只是静态阅读页，而是一个离线可打开的知识阅读器：
+
+```text
+资料输入
+↓
+内容提取
+↓
+内容清洗
+↓
+分类与标签
+↓
+生成结构化知识文档
+↓
+HTML 阅读模式
+↓
+用户高亮 / 批注 / 提问 / 行动标记
+↓
+形成个人思考数据
+↓
+AI 二次加工
+↓
+个人版摘要 / 思考整理 / 问题清单 / 行动清单
+```
+
+必须保留原有 Markdown、HTML、DOCX、JSON、归档、原文件备份和 README 索引能力。新增能力只作为现有主链路的增量扩展。
+
+HTML Reader 必须包含：
+
+- 稳定 `doc_id`，来源为 `source_path + title + 原始内容 hash`，不能使用当前时间作为唯一身份。
+- 正文可批注 block 的稳定 `data-block-id`。
+- 左侧目录、正文居中阅读区、右侧“我的思考”面板。
+- 语义高亮：`important`、`method`、`inspiration`、`doubt`。
+- 批注类型：`insight`、`question`、`association`、`action`、`doubt`。
+- localStorage 持久化，默认 key 为 `smart_archivist_annotations:{doc_id}`。
+- 批注 JSON 导入/导出，导入时按 `annotation_id` 合并去重，不允许直接覆盖导致已有批注丢失。
+- Stable anchor 恢复优先级：`block_id` → `selected_text` → `prefix/suffix` → `orphaned`。
+
+AI 二次加工必须通过本地轻量接口或 CLI 完成，不得在前端硬编码 API Key。环境变量为：
+
+```text
+AI_API_BASE
+AI_API_KEY
+AI_MODEL
+```
+
+支持三种模式：
+
+- `organize_notes`：整理我的思考。
+- `personal_summary`：生成个人版总结，并保存在独立结果中，不覆盖原始 summary。
+- `ask_my_notes`：仅基于 annotations、selected_text、comment、annotation_type 回答，并引用 annotation ID。
 
 ---
 
@@ -1478,6 +1531,16 @@ python scripts/generate_document.py data.json --out-dir ./output --formats markd
 python scripts/organize_files.py data.json --base-path ./AI资料库
 ```
 
+批注与 AI 二次加工：
+
+```bash
+python scripts/reader_server.py --host 127.0.0.1 --port 8765
+python scripts/reprocess_insights.py --document document.json --annotations annotations.json --mode organize_notes
+python scripts/reprocess_insights.py --document document.json --annotations annotations.json --mode personal_summary
+python scripts/reprocess_insights.py --document document.json --annotations annotations.json --mode ask_my_notes --question "我的哪些批注与 Agent 稳定性有关？"
+python scripts/annotation_ai_context.py --document document.json --annotations annotations.json --mode personal_summary
+```
+
 ---
 
 ## 12. 维护建议
@@ -1486,4 +1549,8 @@ python scripts/organize_files.py data.json --base-path ./AI资料库
 - `references/tool_aliases.json`：维护 AI 工具别名
 - `references/category_guide.md`：维护分类体系和判断规则
 - `assets/markdown_template.md`：维护 Markdown 输出结构
+- `assets/reader.css`：维护 HTML Reader 布局、主题、目录、正文、右栏、高亮样式
+- `assets/reader.js`：维护目录、滚动定位、侧栏、主题、移动端交互
+- `assets/annotation.js`：维护 selection、anchor、highlight、comment CRUD、localStorage
+- `assets/insight-panel.js`：维护批注列表、筛选、导入导出、AI 操作入口
 - `scripts/run_pipeline.py`：主入口，不建议拆开给普通用户使用
