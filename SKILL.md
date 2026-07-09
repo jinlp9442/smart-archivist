@@ -1,5 +1,5 @@
 ---
-name: doc-organizer
+name: smart-archivist
 description: AI 资料整理与个人知识加工 skill：把资料清洗结构化为知识文档，并通过阅读高亮、个人批注和 AI 二次加工形成 Human-in-the-loop 知识沉淀
 version: "2.0.0"
 updated: "2026-07-09"
